@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-001",
+  "experiment": "B_structured",
+  "language": "python",
+  "category": "python_bug",
+  "issue_description": "The function `merge_sorted_lists` returns an unsorted list when both input lists are empty because i...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/merge_utils/utils/merge.py",
+  "files_modified": "utils/merge.py",
+  "patch_summary": "The function is actually correct \u2014 the issue is a missing edge-case test demonstrating the function works for empty inputs",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_merge_both_empty\nPASS: test_merge_one_empty\nPASS: test_merge_normal\n\nResults: 3 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 14
+}

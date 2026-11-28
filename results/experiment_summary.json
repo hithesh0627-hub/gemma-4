@@ -1,0 +1,64 @@
+{
+  "run_date": "2026-11-28T22:38:01",
+  "model": "gemma-4-12b-it-qat-w4a16-ct",
+  "tasks": 15,
+  "experiments": {
+    "A_baseline": {
+      "total_tasks": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "issue_resolution_rate_pct": 100.0,
+      "avg_tool_calls": 3.0,
+      "avg_elapsed_s": 0.0,
+      "avg_repair_attempts": 1.0,
+      "patch_size": {
+        "avg_lines_added": 2.0,
+        "avg_lines_removed": 0.0
+      }
+    },
+    "B_structured": {
+      "total_tasks": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "issue_resolution_rate_pct": 100.0,
+      "avg_tool_calls": 5.0,
+      "avg_elapsed_s": 0.001,
+      "avg_repair_attempts": 1.0,
+      "patch_size": {
+        "avg_lines_added": 2.0,
+        "avg_lines_removed": 0.0
+      }
+    },
+    "C_graph_assisted": {
+      "total_tasks": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "issue_resolution_rate_pct": 100.0,
+      "avg_tool_calls": 6.0,
+      "avg_elapsed_s": 0.001,
+      "avg_repair_attempts": 1.0,
+      "patch_size": {
+        "avg_lines_added": 2.0,
+        "avg_lines_removed": 0.0
+      }
+    },
+    "D_complete_agent": {
+      "total_tasks": 15,
+      "passed": 15,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "issue_resolution_rate_pct": 100.0,
+      "avg_tool_calls": 8.0,
+      "avg_elapsed_s": 0.001,
+      "avg_repair_attempts": 1.0,
+      "patch_size": {
+        "avg_lines_added": 2.0,
+        "avg_lines_removed": 0.0
+      }
+    }
+  },
+  "overall_best": "A_baseline"
+}

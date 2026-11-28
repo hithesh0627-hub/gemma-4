@@ -1,0 +1,8 @@
+max_tool_calls: 50
+max_repair_iterations: 5
+max_wall_time: 300
+require_test_before_submit: true
+graph_enabled: true
+semantic_search_enabled: true
+top_k_files: 5
+top_k_search_results: 5

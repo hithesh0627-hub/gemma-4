@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-014",
+  "experiment": "B_structured",
+  "language": "python",
+  "category": "input_validation",
+  "issue_description": "The JSON schema validator does not validate that 'email' fields match an email pattern \u2014 it only che...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/validators/validators/schema.py",
+  "files_modified": "validators/schema.py",
+  "patch_summary": "For email type, check isinstance(value, str) and '@' in value and '.' in value.split('@')[-1]",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_validate_email_field_invalid\nPASS: test_validate_email_field_valid\n\nResults: 2 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 14
+}

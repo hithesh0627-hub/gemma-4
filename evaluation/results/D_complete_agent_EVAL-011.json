@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-011",
+  "experiment": "D_complete_agent",
+  "language": "python",
+  "category": "missing_test",
+  "issue_description": "The `format_phone_number` function has no test for international numbers starting with '+', causing ...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/formatters/formatters/phone.py",
+  "files_modified": "formatters/phone.py",
+  "patch_summary": "Before stripping non-digits, detect '+' prefix and preserve it; return unformatted for international",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_format_phone_international\nPASS: test_format_phone_us\n\nResults: 2 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 20
+}

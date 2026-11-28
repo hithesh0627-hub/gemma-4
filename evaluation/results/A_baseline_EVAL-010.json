@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-010",
+  "experiment": "A_baseline",
+  "language": "python",
+  "category": "python_bug",
+  "issue_description": "The `deep_copy_dict` function performs a shallow copy of nested dictionaries, so modifying a nested ...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/data_utils/utils/dict_utils.py",
+  "files_modified": "utils/dict_utils.py",
+  "patch_summary": "import copy; return copy.deepcopy(d)",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_deep_copy_independence\n\nResults: 1 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 9
+}

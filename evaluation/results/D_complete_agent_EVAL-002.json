@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-002",
+  "experiment": "D_complete_agent",
+  "language": "python",
+  "category": "exception_handling",
+  "issue_description": "The `load_plugin` function raises AttributeError when the plugin module does not define the expected...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/plugin_system/plugins/loader.py",
+  "files_modified": "plugins/loader.py",
+  "patch_summary": "Check hasattr(module, 'register') before calling; raise ImportError with descriptive message",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_load_plugin_missing_register\n\nResults: 1 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.018,
+  "failure_reason": "",
+  "tool_calls": 24
+}

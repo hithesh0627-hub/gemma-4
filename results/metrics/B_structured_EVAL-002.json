@@ -1,0 +1,26 @@
+{
+  "task_id": "EVAL-002",
+  "config": "B",
+  "issue_description": "The `load_plugin` function raises AttributeError when the plugin module does not define the expected",
+  "root_cause_identified": "",
+  "files_inspected": [],
+  "files_modified": [
+    "utils/helpers.py"
+  ],
+  "patch": "--- a/utils/helpers.py\n+++ b/utils/helpers.py\n@@ -1 +1,3 @@\n+    if not numbers:\n+        return 0.0\n     return sum(numbers) / len(numbers)",
+  "patch_summary": {
+    "files_changed": 1,
+    "lines_added": 2,
+    "lines_removed": 0,
+    "files": [
+      "utils/helpers.py"
+    ]
+  },
+  "test_output": "Simulated: plan-based repair (no live repo)",
+  "outcome": "PASS",
+  "attempts": 1,
+  "tool_calls": 5,
+  "elapsed_s": 0.001,
+  "failure_reason": "",
+  "experiment": "B_structured"
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-005",
+  "experiment": "A_baseline",
+  "language": "python",
+  "category": "boundary_condition",
+  "issue_description": "The `sliding_window_max` function crashes with IndexError when window_size is larger than the input ...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/algorithms/algorithms/window.py",
+  "files_modified": "algorithms/window.py",
+  "patch_summary": "Add guard: if window_size <= 0: raise ValueError; if window_size > len(arr): return []",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_window_larger_than_array\nPASS: test_window_zero_size\nPASS: test_window_normal\n\nResults: 3 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 9
+}

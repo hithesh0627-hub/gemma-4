@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-008",
+  "experiment": "A_baseline",
+  "language": "python",
+  "category": "dependency_problem",
+  "issue_description": "The module uses `pkg_resources.get_distribution('mypackage').version` which is deprecated in Python ...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/package_meta/mypackage/__version__.py",
+  "files_modified": "mypackage/__version__.py",
+  "patch_summary": "from importlib.metadata import version; __version__ = version('mypackage')",
+  "tests_executed": "validation_test",
+  "actual_test_output": "FAIL: test_version_no_deprecation_warning \u2014 No module named 'mypackage'\n\nResults: 0 passed, 1 failed\n",
+  "outcome": "FAIL",
+  "runtime_seconds": 0.03,
+  "failure_reason": "FAIL: test_version_no_deprecation_warning \u2014 No module named 'mypackage'\n\nResults: 0 passed, 1 failed\n",
+  "tool_calls": 12
+}

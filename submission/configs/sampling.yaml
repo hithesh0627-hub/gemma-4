@@ -1,0 +1,49 @@
+# Sampling Configuration — Gemma 4 Developer Agent
+
+# Temperature: low for deterministic code generation
+# Higher values increase creativity but reduce reliability for code tasks
+temperature: 0.1
+
+# Top-p (nucleus sampling): restrict to high-probability tokens
+top_p: 0.9
+
+# Top-k: limit token candidates per step
+top_k: 40
+
+# Maximum new tokens per generation step
+max_new_tokens: 2048
+
+# Repetition penalty: discourage repeating the same code blocks
+repetition_penalty: 1.05
+
+# Stop sequences: halt generation on these tokens
+stop_sequences:
+  - "<end_of_turn>"
+  - "<eos>"
+
+# Do sample: use sampling (not greedy) for slightly more diverse reasoning
+do_sample: true
+
+# Seed: for reproducibility in experiments
+# Set to null for non-deterministic evaluation
+seed: 42
+
+# Context window: maximum tokens in the prompt + response
+max_context_length: 8192
+
+# Truncation strategy for long contexts
+truncation_strategy: "keep_start_and_end"
+truncation_keep_start: 6144
+truncation_keep_end: 2048
+
+# Beam search: disabled for speed (use sampling)
+num_beams: 1
+
+# System prompt injection position
+system_prompt_position: "start"
+
+# Notes:
+# - Temperature 0.1 provides near-deterministic code output
+# - Seed 42 enables reproducible experiment comparisons
+# - Context is split 75% start / 25% end when truncation is needed
+# - This configuration is optimized for the gemma-4-12b-it-qat-w4a16-ct model

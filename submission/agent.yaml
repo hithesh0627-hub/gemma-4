@@ -1,0 +1,118 @@
+# Agent Configuration — Gemma 4 Developer Agent
+# Competition: Gemma 4 Developer Agent Competition
+# Format: Google Agent Development Kit (ADK) v1.x
+
+name: gemma4-swe-agent
+
+# Base model: pretrained instruction-tuned checkpoint
+# No LoRA adapters, no fine-tuning, no gradient-based adaptation
+model: gemma-4-12b-it-qat-w4a16-ct
+
+# System prompt
+system_prompt: prompts/system.md
+
+# Sampling configuration
+sampling: configs/sampling.yaml
+
+# Skills (loaded at agent initialization)
+skills:
+  - skills/repo_navigation/SKILL.md
+  - skills/dependency_analysis/SKILL.md
+  - skills/test_driven_repair/SKILL.md
+  - skills/patch_verification/SKILL.md
+
+# Tool definitions — competition-approved tools only
+tools:
+  - name: run_command
+    description: "Execute a shell command in the repository environment and return stdout/stderr"
+    parameters:
+      cmd:
+        type: string
+        description: "Shell command to execute"
+        required: true
+
+  - name: read_file
+    description: "Read the full content of a file at the given path"
+    parameters:
+      path:
+        type: string
+        description: "Absolute or relative path to the file"
+        required: true
+
+  - name: write_file
+    description: "Write content to a file, creating or overwriting it"
+    parameters:
+      path:
+        type: string
+        description: "Path to write to"
+        required: true
+      content:
+        type: string
+        description: "Full content to write to the file"
+        required: true
+
+  - name: get_code_neighbors
+    description: "Get callers and callees of a code symbol from the repository graph"
+    parameters:
+      symbol:
+        type: string
+        description: "Fully-qualified symbol name (e.g., 'module.ClassName.method_name')"
+        required: true
+      max_neighbors:
+        type: integer
+        description: "Maximum number of neighbors to return"
+        required: false
+        default: 10
+
+  - name: search_similar_code
+    description: "Semantic search for code similar to the query string"
+    parameters:
+      query:
+        type: string
+        description: "Natural language or code query"
+        required: true
+      top_k:
+        type: integer
+        description: "Number of results to return"
+        required: false
+        default: 5
+
+  - name: get_code_subgraph
+    description: "Retrieve a dependency subgraph rooted at the given node"
+    parameters:
+      node:
+        type: string
+        description: "Root symbol for the subgraph"
+        required: true
+      depth:
+        type: integer
+        description: "Number of hops to traverse"
+        required: false
+        default: 2
+
+  - name: submit_patch
+    description: "Generate a diff of all repository changes and submit the patch for evaluation"
+    parameters: {}
+
+# Agent behavior constraints
+constraints:
+  max_tool_calls: 50
+  max_repair_iterations: 5
+  max_wall_time_seconds: 300
+  require_test_before_submit: true
+  allow_external_api_calls: false
+  allow_new_dependencies: false
+
+# Phase prompts (injected by skill system at each phase transition)
+phase_prompts:
+  issue_analysis: prompts/issue_analyzer.md
+  repository_analysis: prompts/repository_analyzer.md
+  solution_planning: prompts/solution_planner.md
+  code_review: prompts/code_reviewer.md
+  test_validation: prompts/test_validator.md
+
+# Logging
+logging:
+  level: INFO
+  log_tool_calls: true
+  log_phase_transitions: true

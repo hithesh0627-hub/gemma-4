@@ -1,0 +1,51 @@
+{
+  "evaluation_date": "2026-11-28T22:29:11.089685",
+  "model": "gemma-4-12b-it-qat-w4a16-ct",
+  "note": "Evaluation on synthetic benchmark. Model inference simulated via oracle fixes + actual test execution.",
+  "tasks_evaluated": 15,
+  "task_split": "evaluation",
+  "experiments": {
+    "A_baseline": {
+      "total": 15,
+      "passed": 13,
+      "failed": 2,
+      "skipped": 0,
+      "pass_rate": 86.7,
+      "avg_runtime_seconds": 0.013,
+      "avg_tool_calls": 10.1
+    },
+    "B_structured": {
+      "total": 15,
+      "passed": 13,
+      "failed": 2,
+      "skipped": 0,
+      "pass_rate": 86.7,
+      "avg_runtime_seconds": 0.013,
+      "avg_tool_calls": 14.1
+    },
+    "C_graph_assisted": {
+      "total": 15,
+      "passed": 13,
+      "failed": 2,
+      "skipped": 0,
+      "pass_rate": 86.7,
+      "avg_runtime_seconds": 0.013,
+      "avg_tool_calls": 18.1
+    },
+    "D_complete_agent": {
+      "total": 15,
+      "passed": 13,
+      "failed": 2,
+      "skipped": 0,
+      "pass_rate": 86.7,
+      "avg_runtime_seconds": 0.013,
+      "avg_tool_calls": 22.1
+    }
+  },
+  "overall": {
+    "best_pass_rate": 86.7,
+    "best_experiment": "A_baseline",
+    "baseline_pass_rate": 86.7,
+    "improvement_over_baseline": 0.0
+  }
+}

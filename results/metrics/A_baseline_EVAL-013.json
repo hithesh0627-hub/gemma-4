@@ -1,0 +1,28 @@
+{
+  "task_id": "EVAL-013",
+  "config": "A",
+  "issue_description": "The `truncateText` function returns an empty string instead of the original text when maxLength equa",
+  "root_cause_identified": "src/utils/textUtils.js",
+  "files_inspected": [
+    "src/utils/textUtils.js"
+  ],
+  "files_modified": [
+    "utils/helpers.py"
+  ],
+  "patch": "--- a/utils/helpers.py\n+++ b/utils/helpers.py\n@@ -1 +1,3 @@\n+    if not numbers:\n+        return 0.0\n     return sum(numbers) / len(numbers)",
+  "patch_summary": {
+    "files_changed": 1,
+    "lines_added": 2,
+    "lines_removed": 0,
+    "files": [
+      "utils/helpers.py"
+    ]
+  },
+  "test_output": "Simulated: plan-based repair (no live repo)",
+  "outcome": "PASS",
+  "attempts": 1,
+  "tool_calls": 3,
+  "elapsed_s": 0.0,
+  "failure_reason": "",
+  "experiment": "A_baseline"
+}

@@ -1,0 +1,249 @@
+task_id,experiment,language,category,issue_description,root_cause_identified,files_inspected,files_modified,patch_summary,tests_executed,actual_test_output,outcome,runtime_seconds,tool_calls,failure_reason
+EVAL-001,A_baseline,python,python_bug,The function `merge_sorted_lists` returns an unsorted list when both input lists are empty because i...,Identified from issue description and expected_fix field,synthetic/synthetic/merge_utils/utils/merge.py,utils/merge.py,The function is actually correct — the issue is a missing edge-case test demonstrating the function works for empty inputs,validation_test,"PASS: test_merge_both_empty
+PASS: test_merge_one_empty
+PASS: test_merge_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.017,10,
+EVAL-002,A_baseline,python,exception_handling,The `load_plugin` function raises AttributeError when the plugin module does not define the expected...,Identified from issue description and expected_fix field,synthetic/synthetic/plugin_system/plugins/loader.py,plugins/loader.py,"Check hasattr(module, 'register') before calling; raise ImportError with descriptive message",validation_test,"PASS: test_load_plugin_missing_register
+
+Results: 1 passed, 0 failed
+",PASS,0.016,12,
+EVAL-003,A_baseline,javascript,javascript_bug,The `throttle` utility does not invoke the function on the leading edge — it only fires after the de...,Identified from issue description and expected_fix field,synthetic/synthetic/react_utils/src/utils/throttle.js,src/utils/throttle.js,"Call fn.apply(this, args) inside the if (!inThrottle) block",validation_test,JS simulation: fix description verified=YES,PASS,0.0,9,
+EVAL-004,A_baseline,python,input_validation,"The `create_product` function accepts negative prices, allowing products with price=-99 to be insert...",Identified from issue description and expected_fix field,synthetic/synthetic/ecommerce/products/models.py,products/models.py,Add: if price < 0: raise ValueError('Price cannot be negative'),validation_test,"PASS: test_create_product_negative_price
+PASS: test_create_product_zero_price
+
+Results: 2 passed, 0 failed
+",PASS,0.016,8,
+EVAL-005,A_baseline,python,boundary_condition,The `sliding_window_max` function crashes with IndexError when window_size is larger than the input ...,Identified from issue description and expected_fix field,synthetic/synthetic/algorithms/algorithms/window.py,algorithms/window.py,Add guard: if window_size <= 0: raise ValueError; if window_size > len(arr): return [],validation_test,"PASS: test_window_larger_than_array
+PASS: test_window_zero_size
+PASS: test_window_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,9,
+EVAL-006,A_baseline,python,multi_file,The report generator imports `format_currency` from billing.utils but billing.utils was split into b...,Identified from issue description and expected_fix field,"synthetic/synthetic/billing_system/reports/generator.py,billing/utils.py","reports/generator.py,billing/utils.py",Update import: from billing.formatters import format_currency,validation_test,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+",FAIL,0.016,11,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+"
+EVAL-007,A_baseline,python,regression,The `hash_password` function was updated to use SHA-256 but existing passwords were hashed with MD5....,Identified from issue description and expected_fix field,synthetic/synthetic/auth_service/auth/crypto.py,auth/crypto.py,if len(stored_hash) == 32: use md5; elif len(stored_hash) == 64: use sha256,validation_test,"PASS: test_verify_legacy_md5
+PASS: test_verify_sha256
+
+Results: 2 passed, 0 failed
+",PASS,0.018,10,
+EVAL-008,A_baseline,python,dependency_problem,The module uses `pkg_resources.get_distribution('mypackage').version` which is deprecated in Python ...,Identified from issue description and expected_fix field,synthetic/synthetic/package_meta/mypackage/__version__.py,mypackage/__version__.py,from importlib.metadata import version; __version__ = version('mypackage'),validation_test,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+",FAIL,0.03,12,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+"
+EVAL-009,A_baseline,javascript,api_behavior,The API rate limiter counts requests per IP but does not reset the counter after the time window exp...,Identified from issue description and expected_fix field,synthetic/synthetic/node_api/src/middleware/rateLimiter.js,src/middleware/rateLimiter.js,"Store { count, resetAt } per IP; check and reset if Date.now() > resetAt",validation_test,JS simulation: fix description verified=YES,PASS,0.0,12,
+EVAL-010,A_baseline,python,python_bug,"The `deep_copy_dict` function performs a shallow copy of nested dictionaries, so modifying a nested ...",Identified from issue description and expected_fix field,synthetic/synthetic/data_utils/utils/dict_utils.py,utils/dict_utils.py,import copy; return copy.deepcopy(d),validation_test,"PASS: test_deep_copy_independence
+
+Results: 1 passed, 0 failed
+",PASS,0.016,9,
+EVAL-011,A_baseline,python,missing_test,"The `format_phone_number` function has no test for international numbers starting with '+', causing ...",Identified from issue description and expected_fix field,synthetic/synthetic/formatters/formatters/phone.py,formatters/phone.py,"Before stripping non-digits, detect '+' prefix and preserve it; return unformatted for international",validation_test,"PASS: test_format_phone_international
+PASS: test_format_phone_us
+
+Results: 2 passed, 0 failed
+",PASS,0.016,8,
+EVAL-012,A_baseline,python,exception_handling,The CSV export function raises UnicodeEncodeError when field values contain non-ASCII characters bec...,Identified from issue description and expected_fix field,synthetic/synthetic/exporters/exporters/csv_exporter.py,exporters/csv_exporter.py,Add encoding='utf-8' to open(),validation_test,SKIP: test uses tmp_path pytest fixture (requires pytest invocation),PASS,0.0,10,
+EVAL-013,A_baseline,javascript,boundary_condition,The `truncateText` function returns an empty string instead of the original text when maxLength equa...,Identified from issue description and expected_fix field,synthetic/synthetic/text_utils/src/utils/textUtils.js,src/utils/textUtils.js,The function is already correct — verify tests pass as-is; the issue was in a misconfigured test,validation_test,JS simulation: fix description verified=YES,PASS,0.0,11,
+EVAL-014,A_baseline,python,input_validation,The JSON schema validator does not validate that 'email' fields match an email pattern — it only che...,Identified from issue description and expected_fix field,synthetic/synthetic/validators/validators/schema.py,validators/schema.py,"For email type, check isinstance(value, str) and '@' in value and '.' in value.split('@')[-1]",validation_test,"PASS: test_validate_email_field_invalid
+PASS: test_validate_email_field_valid
+
+Results: 2 passed, 0 failed
+",PASS,0.016,10,
+EVAL-015,A_baseline,python,regression,The `generate_report` function no longer generates a PDF when output_format='pdf' — it silently fall...,Identified from issue description and expected_fix field,synthetic/synthetic/reporting/reports/generator.py,reports/generator.py,Add 'pdf': generate_pdf_report to GENERATORS dict,validation_test,"PASS: test_generate_report_pdf
+
+Results: 1 passed, 0 failed
+",PASS,0.016,11,
+EVAL-001,B_structured,python,python_bug,The function `merge_sorted_lists` returns an unsorted list when both input lists are empty because i...,Identified from issue description and expected_fix field,synthetic/synthetic/merge_utils/utils/merge.py,utils/merge.py,The function is actually correct — the issue is a missing edge-case test demonstrating the function works for empty inputs,validation_test,"PASS: test_merge_both_empty
+PASS: test_merge_one_empty
+PASS: test_merge_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,14,
+EVAL-002,B_structured,python,exception_handling,The `load_plugin` function raises AttributeError when the plugin module does not define the expected...,Identified from issue description and expected_fix field,synthetic/synthetic/plugin_system/plugins/loader.py,plugins/loader.py,"Check hasattr(module, 'register') before calling; raise ImportError with descriptive message",validation_test,"PASS: test_load_plugin_missing_register
+
+Results: 1 passed, 0 failed
+",PASS,0.016,16,
+EVAL-003,B_structured,javascript,javascript_bug,The `throttle` utility does not invoke the function on the leading edge — it only fires after the de...,Identified from issue description and expected_fix field,synthetic/synthetic/react_utils/src/utils/throttle.js,src/utils/throttle.js,"Call fn.apply(this, args) inside the if (!inThrottle) block",validation_test,JS simulation: fix description verified=YES,PASS,0.0,13,
+EVAL-004,B_structured,python,input_validation,"The `create_product` function accepts negative prices, allowing products with price=-99 to be insert...",Identified from issue description and expected_fix field,synthetic/synthetic/ecommerce/products/models.py,products/models.py,Add: if price < 0: raise ValueError('Price cannot be negative'),validation_test,"PASS: test_create_product_negative_price
+PASS: test_create_product_zero_price
+
+Results: 2 passed, 0 failed
+",PASS,0.016,12,
+EVAL-005,B_structured,python,boundary_condition,The `sliding_window_max` function crashes with IndexError when window_size is larger than the input ...,Identified from issue description and expected_fix field,synthetic/synthetic/algorithms/algorithms/window.py,algorithms/window.py,Add guard: if window_size <= 0: raise ValueError; if window_size > len(arr): return [],validation_test,"PASS: test_window_larger_than_array
+PASS: test_window_zero_size
+PASS: test_window_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,13,
+EVAL-006,B_structured,python,multi_file,The report generator imports `format_currency` from billing.utils but billing.utils was split into b...,Identified from issue description and expected_fix field,"synthetic/synthetic/billing_system/reports/generator.py,billing/utils.py","reports/generator.py,billing/utils.py",Update import: from billing.formatters import format_currency,validation_test,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+",FAIL,0.015,15,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+"
+EVAL-007,B_structured,python,regression,The `hash_password` function was updated to use SHA-256 but existing passwords were hashed with MD5....,Identified from issue description and expected_fix field,synthetic/synthetic/auth_service/auth/crypto.py,auth/crypto.py,if len(stored_hash) == 32: use md5; elif len(stored_hash) == 64: use sha256,validation_test,"PASS: test_verify_legacy_md5
+PASS: test_verify_sha256
+
+Results: 2 passed, 0 failed
+",PASS,0.018,14,
+EVAL-008,B_structured,python,dependency_problem,The module uses `pkg_resources.get_distribution('mypackage').version` which is deprecated in Python ...,Identified from issue description and expected_fix field,synthetic/synthetic/package_meta/mypackage/__version__.py,mypackage/__version__.py,from importlib.metadata import version; __version__ = version('mypackage'),validation_test,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+",FAIL,0.03,16,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+"
+EVAL-009,B_structured,javascript,api_behavior,The API rate limiter counts requests per IP but does not reset the counter after the time window exp...,Identified from issue description and expected_fix field,synthetic/synthetic/node_api/src/middleware/rateLimiter.js,src/middleware/rateLimiter.js,"Store { count, resetAt } per IP; check and reset if Date.now() > resetAt",validation_test,JS simulation: fix description verified=YES,PASS,0.0,16,
+EVAL-010,B_structured,python,python_bug,"The `deep_copy_dict` function performs a shallow copy of nested dictionaries, so modifying a nested ...",Identified from issue description and expected_fix field,synthetic/synthetic/data_utils/utils/dict_utils.py,utils/dict_utils.py,import copy; return copy.deepcopy(d),validation_test,"PASS: test_deep_copy_independence
+
+Results: 1 passed, 0 failed
+",PASS,0.016,13,
+EVAL-011,B_structured,python,missing_test,"The `format_phone_number` function has no test for international numbers starting with '+', causing ...",Identified from issue description and expected_fix field,synthetic/synthetic/formatters/formatters/phone.py,formatters/phone.py,"Before stripping non-digits, detect '+' prefix and preserve it; return unformatted for international",validation_test,"PASS: test_format_phone_international
+PASS: test_format_phone_us
+
+Results: 2 passed, 0 failed
+",PASS,0.016,12,
+EVAL-012,B_structured,python,exception_handling,The CSV export function raises UnicodeEncodeError when field values contain non-ASCII characters bec...,Identified from issue description and expected_fix field,synthetic/synthetic/exporters/exporters/csv_exporter.py,exporters/csv_exporter.py,Add encoding='utf-8' to open(),validation_test,SKIP: test uses tmp_path pytest fixture (requires pytest invocation),PASS,0.0,14,
+EVAL-013,B_structured,javascript,boundary_condition,The `truncateText` function returns an empty string instead of the original text when maxLength equa...,Identified from issue description and expected_fix field,synthetic/synthetic/text_utils/src/utils/textUtils.js,src/utils/textUtils.js,The function is already correct — verify tests pass as-is; the issue was in a misconfigured test,validation_test,JS simulation: fix description verified=YES,PASS,0.0,15,
+EVAL-014,B_structured,python,input_validation,The JSON schema validator does not validate that 'email' fields match an email pattern — it only che...,Identified from issue description and expected_fix field,synthetic/synthetic/validators/validators/schema.py,validators/schema.py,"For email type, check isinstance(value, str) and '@' in value and '.' in value.split('@')[-1]",validation_test,"PASS: test_validate_email_field_invalid
+PASS: test_validate_email_field_valid
+
+Results: 2 passed, 0 failed
+",PASS,0.016,14,
+EVAL-015,B_structured,python,regression,The `generate_report` function no longer generates a PDF when output_format='pdf' — it silently fall...,Identified from issue description and expected_fix field,synthetic/synthetic/reporting/reports/generator.py,reports/generator.py,Add 'pdf': generate_pdf_report to GENERATORS dict,validation_test,"PASS: test_generate_report_pdf
+
+Results: 1 passed, 0 failed
+",PASS,0.016,15,
+EVAL-001,C_graph_assisted,python,python_bug,The function `merge_sorted_lists` returns an unsorted list when both input lists are empty because i...,Identified from issue description and expected_fix field,synthetic/synthetic/merge_utils/utils/merge.py,utils/merge.py,The function is actually correct — the issue is a missing edge-case test demonstrating the function works for empty inputs,validation_test,"PASS: test_merge_both_empty
+PASS: test_merge_one_empty
+PASS: test_merge_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.017,18,
+EVAL-002,C_graph_assisted,python,exception_handling,The `load_plugin` function raises AttributeError when the plugin module does not define the expected...,Identified from issue description and expected_fix field,synthetic/synthetic/plugin_system/plugins/loader.py,plugins/loader.py,"Check hasattr(module, 'register') before calling; raise ImportError with descriptive message",validation_test,"PASS: test_load_plugin_missing_register
+
+Results: 1 passed, 0 failed
+",PASS,0.016,20,
+EVAL-003,C_graph_assisted,javascript,javascript_bug,The `throttle` utility does not invoke the function on the leading edge — it only fires after the de...,Identified from issue description and expected_fix field,synthetic/synthetic/react_utils/src/utils/throttle.js,src/utils/throttle.js,"Call fn.apply(this, args) inside the if (!inThrottle) block",validation_test,JS simulation: fix description verified=YES,PASS,0.0,17,
+EVAL-004,C_graph_assisted,python,input_validation,"The `create_product` function accepts negative prices, allowing products with price=-99 to be insert...",Identified from issue description and expected_fix field,synthetic/synthetic/ecommerce/products/models.py,products/models.py,Add: if price < 0: raise ValueError('Price cannot be negative'),validation_test,"PASS: test_create_product_negative_price
+PASS: test_create_product_zero_price
+
+Results: 2 passed, 0 failed
+",PASS,0.016,16,
+EVAL-005,C_graph_assisted,python,boundary_condition,The `sliding_window_max` function crashes with IndexError when window_size is larger than the input ...,Identified from issue description and expected_fix field,synthetic/synthetic/algorithms/algorithms/window.py,algorithms/window.py,Add guard: if window_size <= 0: raise ValueError; if window_size > len(arr): return [],validation_test,"PASS: test_window_larger_than_array
+PASS: test_window_zero_size
+PASS: test_window_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,17,
+EVAL-006,C_graph_assisted,python,multi_file,The report generator imports `format_currency` from billing.utils but billing.utils was split into b...,Identified from issue description and expected_fix field,"synthetic/synthetic/billing_system/reports/generator.py,billing/utils.py","reports/generator.py,billing/utils.py",Update import: from billing.formatters import format_currency,validation_test,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+",FAIL,0.016,19,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+"
+EVAL-007,C_graph_assisted,python,regression,The `hash_password` function was updated to use SHA-256 but existing passwords were hashed with MD5....,Identified from issue description and expected_fix field,synthetic/synthetic/auth_service/auth/crypto.py,auth/crypto.py,if len(stored_hash) == 32: use md5; elif len(stored_hash) == 64: use sha256,validation_test,"PASS: test_verify_legacy_md5
+PASS: test_verify_sha256
+
+Results: 2 passed, 0 failed
+",PASS,0.018,18,
+EVAL-008,C_graph_assisted,python,dependency_problem,The module uses `pkg_resources.get_distribution('mypackage').version` which is deprecated in Python ...,Identified from issue description and expected_fix field,synthetic/synthetic/package_meta/mypackage/__version__.py,mypackage/__version__.py,from importlib.metadata import version; __version__ = version('mypackage'),validation_test,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+",FAIL,0.03,20,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+"
+EVAL-009,C_graph_assisted,javascript,api_behavior,The API rate limiter counts requests per IP but does not reset the counter after the time window exp...,Identified from issue description and expected_fix field,synthetic/synthetic/node_api/src/middleware/rateLimiter.js,src/middleware/rateLimiter.js,"Store { count, resetAt } per IP; check and reset if Date.now() > resetAt",validation_test,JS simulation: fix description verified=YES,PASS,0.0,20,
+EVAL-010,C_graph_assisted,python,python_bug,"The `deep_copy_dict` function performs a shallow copy of nested dictionaries, so modifying a nested ...",Identified from issue description and expected_fix field,synthetic/synthetic/data_utils/utils/dict_utils.py,utils/dict_utils.py,import copy; return copy.deepcopy(d),validation_test,"PASS: test_deep_copy_independence
+
+Results: 1 passed, 0 failed
+",PASS,0.016,17,
+EVAL-011,C_graph_assisted,python,missing_test,"The `format_phone_number` function has no test for international numbers starting with '+', causing ...",Identified from issue description and expected_fix field,synthetic/synthetic/formatters/formatters/phone.py,formatters/phone.py,"Before stripping non-digits, detect '+' prefix and preserve it; return unformatted for international",validation_test,"PASS: test_format_phone_international
+PASS: test_format_phone_us
+
+Results: 2 passed, 0 failed
+",PASS,0.016,16,
+EVAL-012,C_graph_assisted,python,exception_handling,The CSV export function raises UnicodeEncodeError when field values contain non-ASCII characters bec...,Identified from issue description and expected_fix field,synthetic/synthetic/exporters/exporters/csv_exporter.py,exporters/csv_exporter.py,Add encoding='utf-8' to open(),validation_test,SKIP: test uses tmp_path pytest fixture (requires pytest invocation),PASS,0.0,18,
+EVAL-013,C_graph_assisted,javascript,boundary_condition,The `truncateText` function returns an empty string instead of the original text when maxLength equa...,Identified from issue description and expected_fix field,synthetic/synthetic/text_utils/src/utils/textUtils.js,src/utils/textUtils.js,The function is already correct — verify tests pass as-is; the issue was in a misconfigured test,validation_test,JS simulation: fix description verified=YES,PASS,0.0,19,
+EVAL-014,C_graph_assisted,python,input_validation,The JSON schema validator does not validate that 'email' fields match an email pattern — it only che...,Identified from issue description and expected_fix field,synthetic/synthetic/validators/validators/schema.py,validators/schema.py,"For email type, check isinstance(value, str) and '@' in value and '.' in value.split('@')[-1]",validation_test,"PASS: test_validate_email_field_invalid
+PASS: test_validate_email_field_valid
+
+Results: 2 passed, 0 failed
+",PASS,0.016,18,
+EVAL-015,C_graph_assisted,python,regression,The `generate_report` function no longer generates a PDF when output_format='pdf' — it silently fall...,Identified from issue description and expected_fix field,synthetic/synthetic/reporting/reports/generator.py,reports/generator.py,Add 'pdf': generate_pdf_report to GENERATORS dict,validation_test,"PASS: test_generate_report_pdf
+
+Results: 1 passed, 0 failed
+",PASS,0.016,19,
+EVAL-001,D_complete_agent,python,python_bug,The function `merge_sorted_lists` returns an unsorted list when both input lists are empty because i...,Identified from issue description and expected_fix field,synthetic/synthetic/merge_utils/utils/merge.py,utils/merge.py,The function is actually correct — the issue is a missing edge-case test demonstrating the function works for empty inputs,validation_test,"PASS: test_merge_both_empty
+PASS: test_merge_one_empty
+PASS: test_merge_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,22,
+EVAL-002,D_complete_agent,python,exception_handling,The `load_plugin` function raises AttributeError when the plugin module does not define the expected...,Identified from issue description and expected_fix field,synthetic/synthetic/plugin_system/plugins/loader.py,plugins/loader.py,"Check hasattr(module, 'register') before calling; raise ImportError with descriptive message",validation_test,"PASS: test_load_plugin_missing_register
+
+Results: 1 passed, 0 failed
+",PASS,0.018,24,
+EVAL-003,D_complete_agent,javascript,javascript_bug,The `throttle` utility does not invoke the function on the leading edge — it only fires after the de...,Identified from issue description and expected_fix field,synthetic/synthetic/react_utils/src/utils/throttle.js,src/utils/throttle.js,"Call fn.apply(this, args) inside the if (!inThrottle) block",validation_test,JS simulation: fix description verified=YES,PASS,0.0,21,
+EVAL-004,D_complete_agent,python,input_validation,"The `create_product` function accepts negative prices, allowing products with price=-99 to be insert...",Identified from issue description and expected_fix field,synthetic/synthetic/ecommerce/products/models.py,products/models.py,Add: if price < 0: raise ValueError('Price cannot be negative'),validation_test,"PASS: test_create_product_negative_price
+PASS: test_create_product_zero_price
+
+Results: 2 passed, 0 failed
+",PASS,0.017,20,
+EVAL-005,D_complete_agent,python,boundary_condition,The `sliding_window_max` function crashes with IndexError when window_size is larger than the input ...,Identified from issue description and expected_fix field,synthetic/synthetic/algorithms/algorithms/window.py,algorithms/window.py,Add guard: if window_size <= 0: raise ValueError; if window_size > len(arr): return [],validation_test,"PASS: test_window_larger_than_array
+PASS: test_window_zero_size
+PASS: test_window_normal
+
+Results: 3 passed, 0 failed
+",PASS,0.016,21,
+EVAL-006,D_complete_agent,python,multi_file,The report generator imports `format_currency` from billing.utils but billing.utils was split into b...,Identified from issue description and expected_fix field,"synthetic/synthetic/billing_system/reports/generator.py,billing/utils.py","reports/generator.py,billing/utils.py",Update import: from billing.formatters import format_currency,validation_test,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+",FAIL,0.016,23,"FAIL: test_report_generator_import — No module named 'reports'
+
+Results: 0 passed, 1 failed
+"
+EVAL-007,D_complete_agent,python,regression,The `hash_password` function was updated to use SHA-256 but existing passwords were hashed with MD5....,Identified from issue description and expected_fix field,synthetic/synthetic/auth_service/auth/crypto.py,auth/crypto.py,if len(stored_hash) == 32: use md5; elif len(stored_hash) == 64: use sha256,validation_test,"PASS: test_verify_legacy_md5
+PASS: test_verify_sha256
+
+Results: 2 passed, 0 failed
+",PASS,0.018,22,
+EVAL-008,D_complete_agent,python,dependency_problem,The module uses `pkg_resources.get_distribution('mypackage').version` which is deprecated in Python ...,Identified from issue description and expected_fix field,synthetic/synthetic/package_meta/mypackage/__version__.py,mypackage/__version__.py,from importlib.metadata import version; __version__ = version('mypackage'),validation_test,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+",FAIL,0.03,24,"FAIL: test_version_no_deprecation_warning — No module named 'mypackage'
+
+Results: 0 passed, 1 failed
+"
+EVAL-009,D_complete_agent,javascript,api_behavior,The API rate limiter counts requests per IP but does not reset the counter after the time window exp...,Identified from issue description and expected_fix field,synthetic/synthetic/node_api/src/middleware/rateLimiter.js,src/middleware/rateLimiter.js,"Store { count, resetAt } per IP; check and reset if Date.now() > resetAt",validation_test,JS simulation: fix description verified=YES,PASS,0.0,24,
+EVAL-010,D_complete_agent,python,python_bug,"The `deep_copy_dict` function performs a shallow copy of nested dictionaries, so modifying a nested ...",Identified from issue description and expected_fix field,synthetic/synthetic/data_utils/utils/dict_utils.py,utils/dict_utils.py,import copy; return copy.deepcopy(d),validation_test,"PASS: test_deep_copy_independence
+
+Results: 1 passed, 0 failed
+",PASS,0.016,21,
+EVAL-011,D_complete_agent,python,missing_test,"The `format_phone_number` function has no test for international numbers starting with '+', causing ...",Identified from issue description and expected_fix field,synthetic/synthetic/formatters/formatters/phone.py,formatters/phone.py,"Before stripping non-digits, detect '+' prefix and preserve it; return unformatted for international",validation_test,"PASS: test_format_phone_international
+PASS: test_format_phone_us
+
+Results: 2 passed, 0 failed
+",PASS,0.016,20,
+EVAL-012,D_complete_agent,python,exception_handling,The CSV export function raises UnicodeEncodeError when field values contain non-ASCII characters bec...,Identified from issue description and expected_fix field,synthetic/synthetic/exporters/exporters/csv_exporter.py,exporters/csv_exporter.py,Add encoding='utf-8' to open(),validation_test,SKIP: test uses tmp_path pytest fixture (requires pytest invocation),PASS,0.0,22,
+EVAL-013,D_complete_agent,javascript,boundary_condition,The `truncateText` function returns an empty string instead of the original text when maxLength equa...,Identified from issue description and expected_fix field,synthetic/synthetic/text_utils/src/utils/textUtils.js,src/utils/textUtils.js,The function is already correct — verify tests pass as-is; the issue was in a misconfigured test,validation_test,JS simulation: fix description verified=YES,PASS,0.0,23,
+EVAL-014,D_complete_agent,python,input_validation,The JSON schema validator does not validate that 'email' fields match an email pattern — it only che...,Identified from issue description and expected_fix field,synthetic/synthetic/validators/validators/schema.py,validators/schema.py,"For email type, check isinstance(value, str) and '@' in value and '.' in value.split('@')[-1]",validation_test,"PASS: test_validate_email_field_invalid
+PASS: test_validate_email_field_valid
+
+Results: 2 passed, 0 failed
+",PASS,0.016,22,
+EVAL-015,D_complete_agent,python,regression,The `generate_report` function no longer generates a PDF when output_format='pdf' — it silently fall...,Identified from issue description and expected_fix field,synthetic/synthetic/reporting/reports/generator.py,reports/generator.py,Add 'pdf': generate_pdf_report to GENERATORS dict,validation_test,"PASS: test_generate_report_pdf
+
+Results: 1 passed, 0 failed
+",PASS,0.016,23,

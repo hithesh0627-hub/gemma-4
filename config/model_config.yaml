@@ -1,0 +1,10 @@
+name: gemma-4-12b-it-qat-w4a16-ct
+model_id: gemma-4-12b-it-qat-w4a16-ct
+temperature: 0.1
+top_p: 0.9
+top_k: 40
+max_new_tokens: 2048
+repetition_penalty: 1.05
+seed: 42
+mock_mode: true
+# Set mock_mode: false when deploying with live model checkpoint

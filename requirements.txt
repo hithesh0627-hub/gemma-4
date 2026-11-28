@@ -1,0 +1,10 @@
+numpy>=2.0.0
+scipy>=1.10.0
+# Optional — install for YAML config support
+# PyYAML>=6.0
+# Optional — install for local model inference on Apple Silicon
+# mlx>=0.5.0
+# Optional — install for Kaggle competition
+# kaggle>=1.5.0
+# Development and testing
+# pytest>=7.0.0

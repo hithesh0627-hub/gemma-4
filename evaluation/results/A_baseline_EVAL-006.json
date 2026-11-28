@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-006",
+  "experiment": "A_baseline",
+  "language": "python",
+  "category": "multi_file",
+  "issue_description": "The report generator imports `format_currency` from billing.utils but billing.utils was split into b...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/billing_system/reports/generator.py,billing/utils.py",
+  "files_modified": "reports/generator.py,billing/utils.py",
+  "patch_summary": "Update import: from billing.formatters import format_currency",
+  "tests_executed": "validation_test",
+  "actual_test_output": "FAIL: test_report_generator_import \u2014 No module named 'reports'\n\nResults: 0 passed, 1 failed\n",
+  "outcome": "FAIL",
+  "runtime_seconds": 0.016,
+  "failure_reason": "FAIL: test_report_generator_import \u2014 No module named 'reports'\n\nResults: 0 passed, 1 failed\n",
+  "tool_calls": 11
+}

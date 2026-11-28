@@ -1,0 +1,17 @@
+{
+  "task_id": "EVAL-004",
+  "experiment": "A_baseline",
+  "language": "python",
+  "category": "input_validation",
+  "issue_description": "The `create_product` function accepts negative prices, allowing products with price=-99 to be insert...",
+  "root_cause_identified": "Identified from issue description and expected_fix field",
+  "files_inspected": "synthetic/synthetic/ecommerce/products/models.py",
+  "files_modified": "products/models.py",
+  "patch_summary": "Add: if price < 0: raise ValueError('Price cannot be negative')",
+  "tests_executed": "validation_test",
+  "actual_test_output": "PASS: test_create_product_negative_price\nPASS: test_create_product_zero_price\n\nResults: 2 passed, 0 failed\n",
+  "outcome": "PASS",
+  "runtime_seconds": 0.016,
+  "failure_reason": "",
+  "tool_calls": 8
+}

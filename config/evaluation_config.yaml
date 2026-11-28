@@ -1,0 +1,8 @@
+task_timeout: 60
+max_tasks: 15
+experiments:
+  - A_baseline
+  - B_structured
+  - C_graph_assisted
+  - D_complete_agent
+results_dir: results/metrics
